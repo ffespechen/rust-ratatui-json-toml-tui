@@ -1,17 +1,26 @@
 [
   {
-    "id": 1,
+    "id": "00001",
     "title": "tarea 1",
-    "completed": true
+    "completed": false,
+    "priority": "High"
   },
   {
-    "id": 2,
+    "id": "00002",
     "title": "tarea 2",
-    "completed": false
+    "completed": true,
+    "priority": "Medium"
   },
   {
-    "id": 3,
+    "id": "00003",
     "title": "tarea 3",
-    "completed": true
+    "completed": false,
+    "priority": "Low"
+  },
+  {
+    "id": "09552df2-7438-44b3-a12a-97ac15350711",
+    "title": "nueva tarea",
+    "completed": false,
+    "priority": "High"
   }
 ]

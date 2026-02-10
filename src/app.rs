@@ -2,12 +2,18 @@
 use crate::models::{AppConfig, Task};
 use ratatui::widgets::ListState;
 
+pub enum InputMode {
+    Normal,
+    Editing,
+}
 pub struct App {
     pub tasks: Vec<Task>,
     pub list_state: ListState,
     pub should_quit: bool,
     pub config: AppConfig,
     pub needs_save: bool,
+    pub input_mode: InputMode,
+    pub input: String,
 }
 
 impl App {
@@ -18,6 +24,8 @@ impl App {
             should_quit: false,
             config,
             needs_save: false,
+            input_mode: InputMode::Normal,
+            input: String::new(),
         }
     }
 

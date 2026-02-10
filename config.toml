@@ -1,4 +1,9 @@
-highlight_color = "Yellow"
+highlight_color = "white"
 version = "0.1.0"
 author = "ffespechen"
 last_updated = "2026-02-09"
+
+[priority_colors]
+high = "red"
+medium = "yellow"
+low = "green"

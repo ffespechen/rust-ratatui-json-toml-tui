@@ -925,6 +925,7 @@ dependencies = [
  "serde",
  "serde_json",
  "toml",
+ "uuid",
 ]
 
 [[package]]
@@ -1391,6 +1392,7 @@ dependencies = [
  "atomic",
  "getrandom",
  "js-sys",
+ "serde_core",
  "wasm-bindgen",
 ]
 
