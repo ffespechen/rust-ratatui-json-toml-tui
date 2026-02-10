@@ -18,9 +18,15 @@
     "priority": "Low"
   },
   {
-    "id": "09552df2-7438-44b3-a12a-97ac15350711",
-    "title": "nueva tarea",
+    "id": "7d142228-ffed-40a6-9a2c-bbb303e56386",
+    "title": "uno dos",
     "completed": false,
-    "priority": "High"
+    "priority": "Medium"
+  },
+  {
+    "id": "b7ff66df-7125-4ac2-8961-f8d7016572d8",
+    "title": "medium",
+    "completed": false,
+    "priority": "Medium"
   }
 ]

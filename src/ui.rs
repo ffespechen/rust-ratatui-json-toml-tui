@@ -17,7 +17,7 @@ pub fn render(app: &mut App, frame: &mut Frame) {
         .constraints([
             Constraint::Length(4), // Para un header o barra de estado
             Constraint::Min(0),    // Para la lista de tareas
-            Constraint::Length(3), // Para futuros widgets o detalles de tareas
+            Constraint::Length(4), // Para futuros widgets o detalles de tareas
         ])
         .split(size);
 
@@ -27,11 +27,12 @@ pub fn render(app: &mut App, frame: &mut Frame) {
         .title("🦀 Rust Ratatui 🐭 -- Tareas ")
         .title_alignment(Alignment::Center);
 
-    let message =
-        Paragraph::new("Presiona <q> / <Esc> para salir \n <Enter> para marcar como completada")
-            .style(ratatui::style::Style::default().fg(Color::Red))
-            .alignment(Alignment::Center)
-            .block(header);
+    let message = Paragraph::new(
+        "Presiona <q> / <Esc> para salir \n <Enter> Marcar como completada - <E> Modo edición",
+    )
+    .style(ratatui::style::Style::default().fg(Color::Red))
+    .alignment(Alignment::Center)
+    .block(header);
 
     // Renderizar la lista de tareas
     let style_color = app.config.get_highlight_color();
@@ -66,11 +67,14 @@ pub fn render(app: &mut App, frame: &mut Frame) {
         )
         .highlight_symbol(">>");
 
-    let input_block = Paragraph::new(app.input.as_str()).block(
-        Block::default()
-            .borders(Borders::ALL)
-            .title("Nueva Tarea (modo edición) <Enter> para agregar, <Esc> para cancelar"),
-    );
+    let input_block = Paragraph::new(format!(
+        "{} ** ({:?})",
+        app.input.as_str(),
+        &app.selected_priority
+    ))
+    .block(Block::default().borders(Borders::ALL).title(
+        "Nueva Tarea **modo edición** <Enter> Agregar | <Tab> Cambiar Prioridad | <Esc> Cancelar",
+    ));
 
     if list.len() > 0 {
         app.list_state.select(app.list_state.selected().or(Some(0)));

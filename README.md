@@ -34,8 +34,40 @@ El proyecto se divide en módulos independientes para facilitar el mantenimiento
 
 ## 📋 Requisitos y Ejecución
 
-Asegúrate de tener instalado el toolchain de Rust. Para ejecutar el proyecto:
+### 🐳 Despliegue con Docker
+
+Este proyecto está preparado para ejecutarse en un entorno contenedorizado, garantizando que la interfaz se renderice correctamente mediante la asignación de un TTY.
+
+#### 1. Construir la imagen
+
+Utilizamos un _Multi-stage build_ para generar un binario optimizado de apenas unos megabytes:
 
 ```bash
-cargo run
+docker build -t task-manager-tui .
 ```
+
+#### 2. Ejecución sin persistencia
+
+```bash
+docker run -it --rm task-manager-tui
+```
+
+#### 3. Ejecución con persistencia (recomendado)
+
+```bash
+docker run -it --rm \
+  -v $(pwd)/tasks.json:/app/tasks.json \
+  -v $(pwd)/config.toml:/app/config.toml \
+  task-manager-tui
+```
+
+### 🎯 Consolidación Final
+
+Con esto, el ciclo de vida del proyecto está completo:
+
+1.  **Código:** Modular, tipado y seguro.
+2.  **Interfaz:** Dinámica, con modos y feedback visual.
+3.  **Configuración:** Flexible mediante TOML.
+4.  **Persistencia:** Robusta con JSON y UUIDs.
+5.  **Documentación:** Profesional y lista para ser compartida.
+6.  **Despliegue:** Contenedorizado y portátil.

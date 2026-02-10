@@ -1,5 +1,5 @@
 // --- Estado de la aplicación ---
-use crate::models::{AppConfig, Task};
+use crate::models::{AppConfig, Priority, Task};
 use ratatui::widgets::ListState;
 
 pub enum InputMode {
@@ -14,6 +14,7 @@ pub struct App {
     pub needs_save: bool,
     pub input_mode: InputMode,
     pub input: String,
+    pub selected_priority: Priority,
 }
 
 impl App {
@@ -26,6 +27,7 @@ impl App {
             needs_save: false,
             input_mode: InputMode::Normal,
             input: String::new(),
+            selected_priority: Priority::Low,
         }
     }
 
@@ -56,5 +58,13 @@ impl App {
             None => 0,
         };
         self.list_state.select(Some(i));
+    }
+
+    pub fn next_priority(&mut self) {
+        self.selected_priority = match self.selected_priority {
+            Priority::Low => Priority::Medium,
+            Priority::Medium => Priority::High,
+            Priority::High => Priority::Low,
+        };
     }
 }

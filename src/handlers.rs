@@ -54,6 +54,9 @@ pub fn handle_input(app: &mut App, event: KeyEvent) {
                 app.input_mode = InputMode::Normal;
                 app.input.clear();
             }
+            KeyCode::Tab => {
+                app.next_priority();
+            }
             _ => {}
         },
     }
